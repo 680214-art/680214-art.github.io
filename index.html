@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>สถานที่ท่องเที่ยวจังหวัดพัทลุง | Phatthalung Travel</title>
+    <meta name="description" content="รวมสถานที่ท่องเที่ยวยอดนิยมในจังหวัดพัทลุง พร้อมข้อมูลสั้น ๆ การเดินทาง และเวลาเปิดปิด" />
+
+    <!-- Thai font -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- TailwindCSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { sans: ["Noto Sans Thai", "ui-sans-serif", "system-ui"] },
+            colors: { primary: { DEFAULT: '#0ea5e9', dark: '#0284c7' } }
+          }
+        }
+      }
+    </script>
+    <style>
+      .glass { backdrop-filter: blur(8px); background: rgba(255,255,255,0.75); }
+    </style>
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="สถานที่ท่องเที่ยวจังหวัดพัทลุง" />
+    <meta property="og:description" content="ค้นหาที่เที่ยวพัทลุง: เขาอกทะลุ, ทะเลน้อย, วัดคูหาสวรรค์ และอีกมากมาย" />
+    <meta property="og:type" content="website" />
+
+    <!-- JSON-LD (พื้นฐานสำหรับ SEO) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": "สถานที่ท่องเที่ยวพัทลุง",
+      "itemListElement": [
+        {"@type":"TouristAttraction","name":"เขาอกทะลุ","address":{"@type":"PostalAddress","addressRegion":"พัทลุง"}},
+        {"@type":"TouristAttraction","name":"เขตห้ามล่าสัตว์ป่าทะเลน้อย","address":{"@type":"PostalAddress","addressRegion":"พัทลุง"}},
+        {"@type":"TouristAttraction","name":"วัดคูหาสวรรค์","address":{"@type":"PostalAddress","addressRegion":"พัทลุง"}},
+        {"@type":"TouristAttraction","name":"ทะเลสาบลำปำ","address":{"@type":"PostalAddress","addressRegion":"พัทลุง"}},
+        {"@type":"TouristAttraction","name":"สะพานเอกชัย (เฉลิมพระเกียรติ 80 พรรษา)","address":{"@type":"PostalAddress","addressRegion":"พัทลุง"}},
+        {"@type":"TouristAttraction","name":"น้ำตกโตนแพรทอง","address":{"@type":"PostalAddress","addressRegion":"พัทลุง"}}
+      ]
+    }
+    </script>
+  </head>
+  <body class="font-sans bg-slate-50 text-slate-800">
+    <!-- Header -->
+    <header class="relative">
+      <div class="absolute inset-0">
+        <img src="https://images.unsplash.com/photo-1491555103944-7c647fd857e6?q=80&w=1920&auto=format&fit=crop" alt="ภูเขาและทะเลสาบ" class="w-full h-[360px] object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-b from-black/40 to-black/10"></div>
+      </div>
+      <nav class="relative z-10 max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+        <a href="#" class="text-white font-semibold tracking-wide text-lg">Phatthalung.travel</a>
+        <div class="hidden md:flex items-center gap-6 text-white/90">
+          <a href="#attractions" class="hover:text-white">ที่เที่ยว</a>
+          <a href="#plan" class="hover:text-white">วางแผนทริป</a>
+          <a href="#contact" class="hover:text-white">ติดต่อ</a>
+        </div>
+      </nav>
+      <div class="relative z-10 max-w-3xl mx-auto px-4 pt-10 pb-16 text-center">
+        <h1 class="text-3xl md:text-5xl font-bold text-white drop-shadow">ค้นหาสถานที่ท่องเที่ยวใน <span class="text-sky-200">จังหวัดพัทลุง</span></h1>
+        <p class="mt-3 text-white/90">ธรรมชาติ วิถีชุมชน และแลนด์มาร์กถ่ายรูปสุดคูล</p>
+        <div class="mt-6 bg-white/80 rounded-2xl shadow-lg p-3 md:p-4 grid grid-cols-1 md:grid-cols-3 gap-3 glass">
+          <label class="col-span-2 flex items-center gap-2 px-3 py-2 rounded-xl bg-white">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M10 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"/></svg>
+            <input id="searchInput" type="text" placeholder="ค้นหาชื่อสถานที่ หรือคำสำคัญ (เช่น ภูเขา นก น้ำตก)" class="w-full outline-none" />
+          </label>
+          <div class="flex gap-2">
+            <select id="tagFilter" class="w-full px-3 py-2 rounded-xl bg-white">
+              <option value="">หมวดหมู่ทั้งหมด</option>
+              <option value="nature">ธรรมชาติ</option>
+              <option value="temple">วัด/วัฒนธรรม</option>
+              <option value="landmark">แลนด์มาร์ก</option>
+              <option value="lake">ทะเลสาบ/ชุ่มน้ำ</option>
+              <option value="waterfall">น้ำตก</option>
+            </select>
+            <button id="clearBtn" class="px-4 py-2 rounded-xl bg-primary text-white hover:bg-primary-dark">ล้าง</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main class="max-w-7xl mx-auto px-4">
+      <!-- Highlight tips -->
+      <section id="tips" class="-mt-10 relative z-10 grid md:grid-cols-3 gap-4">
+        <div class="p-4 rounded-2xl shadow bg-white">
+          <h3 class="font-semibold">เที่ยวได้ทั้งปี</h3>
+          <p class="text-sm text-slate-600">เช้า ๆ เหมาะกับการชมหมอกและนกน้ำ ช่วงเย็นถ่ายภาพพระอาทิตย์ตกสวยงาม</p>
+        </div>
+        <div class="p-4 rounded-2xl shadow bg-white">
+          <h3 class="font-semibold">สนับสนุนชุมชน</h3>
+          <p class="text-sm text-slate-600">เลือกที่พัก โฮมสเตย์ และไกด์ท้องถิ่น เพื่อประสบการณ์ที่ยั่งยืน</p>
+        </div>
+        <div class="p-4 rounded-2xl shadow bg-white">
+          <h3 class="font-semibold">รับผิดชอบต่อธรรมชาติ</h3>
+          <p class="text-sm text-slate-600">ไม่ให้อาหารสัตว์ป่า เก็บขยะกลับ และเคารพกติกาพื้นที่อนุรักษ์</p>
+        </div>
+      </section>
+
+      <!-- Attractions Grid -->
+      <section id="attractions" class="py-10">
+        <div class="flex items-end justify-between gap-3">
+          <h2 class="text-2xl md:text-3xl font-bold">สถานที่แนะนำ</h2>
+          <div class="text-sm text-slate-600">พบทั้งหมด <span id="count">6</span> แห่ง</div>
+        </div>
+
+        <div id="grid" class="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Card 1: Khao Ok Thalu -->
+          <article class="card rounded-2xl overflow-hidden bg-white shadow group" data-tags="landmark nature" data-title="เขาอกทะลุ">
+            <img src="https://images.unsplash.com/photo-1520975661595-6453be3f7070?q=80&w=1200&auto=format&fit=crop" alt="เขาอกทะลุ" class="h-44 w-full object-cover group-hover:scale-[1.02] transition" />
+            <div class="p-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-semibold text-lg">เขาอกทะลุ</h3>
+                <span class="text-xs px-2 py-1 bg-sky-100 text-sky-800 rounded-full">แลนด์มาร์ก</span>
+              </div>
+              <p class="mt-2 text-sm text-slate-600">ภูเขาหินปูนสัญลักษณ์เมืองพัทลุง จุดชมวิวตัวเมือง เหมาะกับการถ่ายรูปและชมพระอาทิตย์ขึ้น</p>
+              <div class="mt-3 flex items-center justify-between text-sm">
+                <span class="text-slate-500">ตัวเมืองพัทลุง</span>
+                <a href="https://maps.google.com/?q=Khao+Ok+Thalu" class="text-primary hover:underline" target="_blank" rel="noopener">แผนที่</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Thale Noi -->
+          <article class="card rounded-2xl overflow-hidden bg-white shadow group" data-tags="lake nature landmark" data-title="เขตห้ามล่าสัตว์ป่าทะเลน้อย">
+            <img src="https://images.unsplash.com/photo-1526481280698-8fcc13fd6ae0?q=80&w=1200&auto=format&fit=crop" alt="บึงและนกน้ำ" class="h-44 w-full object-cover group-hover:scale-[1.02] transition" />
+            <div class="p-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-semibold text-lg">เขตห้ามล่าสัตว์ป่าทะเลน้อย</h3>
+                <span class="text-xs px-2 py-1 bg-green-100 text-green-800 rounded-full">ชุ่มน้ำ</span>
+              </div>
+              <p class="mt-2 text-sm text-slate-600">พื้นที่ชุ่มน้ำสำคัญ เหมาะสำหรับนั่งเรือชมบัวและดูนกน้ำ บรรยากาศยามเช้าสวยมาก</p>
+              <div class="mt-3 flex items-center justify-between text-sm">
+                <span class="text-slate-500">ควนขนุน</span>
+                <a href="https://maps.google.com/?q=Thale+Noi+Phatthalung" class="text-primary hover:underline" target="_blank" rel="noopener">แผนที่</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Wat Khuha Sawan -->
+          <article class="card rounded-2xl overflow-hidden bg-white shadow group" data-tags="temple culture" data-title="วัดคูหาสวรรค์">
+            <img src="https://images.unsplash.com/photo-1600320254379-e0b5b064f9f9?q=80&w=1200&auto=format&fit=crop" alt="วัดและถ้ำหินปูน" class="h-44 w-full object-cover group-hover:scale-[1.02] transition" />
+            <div class="p-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-semibold text-lg">วัดคูหาสวรรค์</h3>
+                <span class="text-xs px-2 py-1 bg-amber-100 text-amber-800 rounded-full">วัด</span>
+              </div>
+              <p class="mt-2 text-sm text-slate-600">วัดสำคัญของจังหวัด ตั้งอยู่เชิงเขา มีถ้ำและจุดชมวิวเมืองพัทลุง เหมาะแก่การไหว้พระและเรียนรู้ประวัติศาสตร์</p>
+              <div class="mt-3 flex items-center justify-between text-sm">
+                <span class="text-slate-500">อำเภอเมือง</span>
+                <a href="https://maps.google.com/?q=Wat+Khuha+Sawan+Phatthalung" class="text-primary hover:underline" target="_blank" rel="noopener">แผนที่</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4: Lam Pam Lake -->
+          <article class="card rounded-2xl overflow-hidden bg-white shadow group" data-tags="lake nature" data-title="ทะเลสาบลำปำ">
+            <img src="https://images.unsplash.com/photo-1533849489239-a9aa5b2e9d97?q=80&w=1200&auto=format&fit=crop" alt="ทะเลสาบลำปำ" class="h-44 w-full object-cover group-hover:scale-[1.02] transition" />
+            <div class="p-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-semibold text-lg">ทะเลสาบลำปำ</h3>
+                <span class="text-xs px-2 py-1 bg-blue-100 text-blue-800 rounded-full">ทะเลสาบ</span>
+              </div>
+              <p class="mt-2 text-sm text-slate-600">จุดพักผ่อนของคนท้องถิ่น บรรยากาศร่มรื่น เหมาะกับการปั่นจักรยาน พักคาเฟ่ริมทะเลสาบ และชมพระอาทิตย์ตก</p>
+              <div class="mt-3 flex items-center justify-between text-sm">
+                <span class="text-slate-500">ตำบลลำปำ</span>
+                <a href="https://maps.google.com/?q=Lam+Pam+Lake+Phatthalung" class="text-primary hover:underline" target="_blank" rel="noopener">แผนที่</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 5: Ekachai Bridge -->
+          <article class="card rounded-2xl overflow-hidden bg-white shadow group" data-tags="landmark nature" data-title="สะพานเอกชัย">
+            <img src="https://images.unsplash.com/photo-1519680772-8b3a3f3a1f1f?q=80&w=1200&auto=format&fit=crop" alt="สะพานยาวเหนือพื้นที่ชุ่มน้ำ" class="h-44 w-full object-cover group-hover:scale-[1.02] transition" />
+            <div class="p-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-semibold text-lg">สะพานเอกชัย (เฉลิมพระเกียรติ 80 พรรษา)</h3>
+                <span class="text-xs px-2 py-1 bg-purple-100 text-purple-800 rounded-full">แลนด์มาร์ก</span>
+              </div>
+              <p class="mt-2 text-sm text-slate-600">สะพานยาวผ่านพื้นที่ชุ่มน้ำ เหมาะแก่การชมวิวทุ่งบัว สายหมอก และถ่ายภาพพาโนรามา</p>
+              <div class="mt-3 flex items-center justify-between text-sm">
+                <span class="text-slate-500">เชื่อมพัทลุง–สงขลา</span>
+                <a href="https://maps.google.com/?q=Ekachai+Bridge+Phatthalung" class="text-primary hover:underline" target="_blank" rel="noopener">แผนที่</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 6: Ton Phae Thong Waterfall (generic name for demo) -->
+          <article class="card rounded-2xl overflow-hidden bg-white shadow group" data-tags="waterfall nature" data-title="น้ำตกโตนแพรทอง">
+            <img src="https://images.unsplash.com/photo-1520975660880-7b4d88cc69e8?q=80&w=1200&auto=format&fit=crop" alt="น้ำตกในป่าร่มรื่น" class="h-44 w-full object-cover group-hover:scale-[1.02] transition" />
+            <div class="p-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-semibold text-lg">น้ำตกโตนแพรทอง</h3>
+                <span class="text-xs px-2 py-1 bg-emerald-100 text-emerald-800 rounded-full">น้ำตก</span>
+              </div>
+              <p class="mt-2 text-sm text-slate-600">น้ำตกธรรมชาติ เล่นน้ำคลายร้อน เดินป่าระยะสั้น เหมาะสำหรับครอบครัว</p>
+              <div class="mt-3 flex items-center justify-between text-sm">
+                <span class="text-slate-500">อำเภอศรีนครินทร์</span>
+                <a href="https://maps.google.com/?q=Ton+Phae+Thong+Waterfall+Phatthalung" class="text-primary hover:underline" target="_blank" rel="noopener">แผนที่</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Plan Section -->
+      <section id="plan" class="py-6 md:py-10">
+        <div class="rounded-2xl bg-white shadow p-5 md:p-8 grid md:grid-cols-2 gap-6 items-center">
+          <div>
+            <h3 class="text-xl md:text-2xl font-semibold">วางแผนทริปสั้น ๆ</h3>
+            <ul class="mt-3 space-y-2 text-sm text-slate-700 list-disc pl-5">
+              <li><span class="font-medium">เช้า:</span> ล่องเรือชมบัว ดูนกน้ำที่ทะเลน้อย</li>
+              <li><span class="font-medium">สาย:</span> แวะคาเฟ่หรือโฮมสเตย์ชุมชน</li>
+              <li><span class="font-medium">บ่าย:</span> ไหว้พระที่วัดคูหาสวรรค์ ชมวิวเมือง</li>
+              <li><span class="font-medium">เย็น:</span> ถ่ายรูปพระอาทิตย์ตกที่ทะเลสาบลำปำหรือบนสะพานเอกชัย</li>
+            </ul>
+          </div>
+          <div class="h-[260px] w-full overflow-hidden rounded-xl">
+            <iframe title="แผนที่พัทลุง" class="w-full h-full" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63712.42297901308!2d100.038!3d7.616!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3052b94a0bb7c2fd%3A0x301a7f1d1f1d390!2sPhatthalung!5e0!3m2!1sth!2sth!4v1690000000000"></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact / Footer -->
+      <section id="contact" class="pb-16">
+        <div class="rounded-2xl bg-gradient-to-br from-sky-50 to-emerald-50 border border-slate-200 p-6 md:p-8 flex flex-col md:flex-row gap-6 items-center justify-between">
+          <div>
+            <h3 class="text-xl font-semibold">ต้องการปรับแต่งเว็บไซต์นี้?</h3>
+            <p class="text-slate-600 text-sm">เปลี่ยนสี โลโก้ เพิ่มสถานที่ หรือเชื่อมต่อโซเชียลได้ตามต้องการ</p>
+          </div>
+          <div class="flex gap-3">
+            <a href="#" class="px-4 py-2 rounded-xl bg-primary text-white hover:bg-primary-dark">ดาวน์โหลดไฟล์</a>
+            <a href="#attractions" class="px-4 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50">แก้ไขข้อมูลสถานที่</a>
+          </div>
+        </div>
+        <p class="mt-6 text-xs text-slate-500 text-center">© 2025 Phatthalung.travel — เว็บไซต์ตัวอย่างเพื่อการสาธิต</p>
+      </section>
+    </main>
+
+    <!-- Floating Back to top -->
+    <button id="toTop" aria-label="กลับขึ้นด้านบน" class="hidden fixed bottom-5 right-5 p-3 rounded-full shadow-lg bg-primary text-white">↑</button>
+
+    <script>
+      // Simple client-side search & filter
+      const search = document.getElementById('searchInput');
+      const tagFilter = document.getElementById('tagFilter');
+      const clearBtn = document.getElementById('clearBtn');
+      const cards = [...document.querySelectorAll('#grid .card')];
+      const count = document.getElementById('count');
+
+      function applyFilter(){
+        const q = (search.value || '').toLowerCase();
+        const tag = tagFilter.value;
+        let visible = 0;
+        cards.forEach(c => {
+          const title = c.dataset.title.toLowerCase();
+          const tags = c.dataset.tags.split(' ');
+          const matchText = !q || title.includes(q);
+          const matchTag = !tag || tags.includes(tag);
+          if(matchText && matchTag){
+            c.classList.remove('hidden');
+            visible++;
+          } else {
+            c.classList.add('hidden');
+          }
+        });
+        count.textContent = visible;
+      }
+      search.addEventListener('input', applyFilter);
+      tagFilter.addEventListener('change', applyFilter);
+      clearBtn.addEventListener('click', () => { search.value=''; tagFilter.value=''; applyFilter(); });
+      applyFilter();
+
+      // Back to top
+      const toTop = document.getElementById('toTop');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 400) toTop.classList.remove('hidden');
+        else toTop.classList.add('hidden');
+      });
+      toTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+    </script>
+  </body>
+</html>
